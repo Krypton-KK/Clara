@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Find the directory where this script lives
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Path to the venv python
+VENV_PYTHON="$DIR/.venv/bin/python"
+
+# Fallback if venv doesn't exist
+if [ ! -f "$VENV_PYTHON" ]; then
+    echo "Virtual environment not found!"
+    echo "Run: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt"
+    exit 1
+fi
+
+# Run the real CLI with the correct python and pass all arguments
+exec "$VENV_PYTHON" "$DIR/clara_cli.py" "$@"
